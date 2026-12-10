@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aneka Pepes Bunga Harapan</title>
+<meta name="description" content="Aneka Pepes Bunga Harapan - pepes ayam, ikan mas, ikan nila, tahu, usus, dan teri.">
+<style>
+:root {
+  --green:#075b32; --green2:#0d7a43; --cream:#fff7df; --gold:#e9b84b;
+  --text:#173523; --white:#fffdf5;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial, sans-serif; color:var(--text); background:var(--cream); }
+nav { position:sticky; top:0; z-index:10; background:rgba(7,91,50,.97); color:white; padding:13px 5%; display:flex; justify-content:space-between; align-items:center; }
+nav .brand { font-weight:800; font-size:18px; }
+nav a { color:white; text-decoration:none; margin-left:18px; font-weight:600; }
+.hero { padding:52px 6%; text-align:center; background:linear-gradient(135deg,#fff9e9,#dff1d8); }
+.hero h1 { margin:0; color:var(--green); font-size:clamp(38px,8vw,76px); font-family:Georgia,serif; }
+.hero p { font-size:20px; margin:10px auto 24px; max-width:650px; }
+.cta { display:inline-block; padding:14px 23px; border-radius:999px; background:var(--green); color:white; text-decoration:none; font-weight:800; }
+.wrap { width:min(1180px,92%); margin:auto; }
+.poster { margin:32px auto; max-width:620px; border-radius:22px; overflow:hidden; box-shadow:0 15px 40px rgba(0,0,0,.15); }
+.poster img { width:100%; display:block; }
+section { padding:46px 0; }
+.title { text-align:center; color:var(--green); font-size:34px; margin:0 0 28px; }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.card { background:var(--white); border:1px solid #ead9a9; border-radius:20px; padding:18px; position:relative; box-shadow:0 6px 18px rgba(0,0,0,.06); }
+.number { position:absolute; top:12px; left:12px; width:34px; height:34px; border-radius:50%; background:var(--green); color:white; display:grid; place-items:center; font-weight:800; }
+.food { font-size:54px; text-align:center; margin:10px 0; }
+.card h3 { margin:5px 0 8px; font-size:18px; line-height:1.3; }
+.card p { margin:0 0 12px; color:#49614f; line-height:1.45; }
+.card strong { display:block; color:var(--green); font-size:21px; margin-bottom:13px; }
+button { width:100%; border:0; border-radius:12px; padding:11px; background:var(--green); color:white; font-weight:800; cursor:pointer; }
+button:hover { background:var(--green2); }
+.addons { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.addon { background:white; padding:22px; border-radius:18px; text-align:center; border:1px solid #ead9a9; }
+.addon span { font-size:44px; display:block; margin-bottom:8px; }
+.info { background:#e5f1df; border-radius:24px; padding:28px; }
+footer { background:var(--green); color:white; text-align:center; padding:30px 15px; }
+.small { opacity:.85; font-size:14px; }
+@media(max-width:900px) { .grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:560px) {
+  nav { flex-direction:column; gap:8px; }
+  nav a { margin:0 7px; font-size:14px; }
+  .grid,.addons { grid-template-columns:1fr; }
+  .hero { padding:38px 5%; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">🌿 Aneka Pepes Bunga Harapan</div>
+  <div><a href="#menu">Menu</a><a href="#tambahan">Tambahan</a><a href="#pesan">Pesan</a></div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p style="font-weight:800;color:var(--green);margin-bottom:5px;">Rasa Tradisional, Kualitas Terbaik</p>
+    <h1>Aneka Pepes<br>Bunga Harapan</h1>
+    <p>Pepes rumahan dengan pilihan ayam, ikan mas, ikan nila, tahu, usus, dan teri.</p>
+    <a class="cta" href="#menu">Lihat Menu</a>
+  </div>
+</header>
+
+<main>
+<section class="wrap">
+  <div class="poster"><img src="poster-menu.png" alt="Poster menu Aneka Pepes Bunga Harapan"></div>
+</section>
+
+<section id="menu" class="wrap">
+  <h2 class="title">🍽️ Daftar Menu & Harga</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="number">1</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ayam</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 15,000</strong>
+      <button onclick="order('Nasi + Pepes Ayam', 15000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">2</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ayam + Pepes Tahu</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 18,000</strong>
+      <button onclick="order('Nasi + Pepes Ayam + Pepes Tahu', 18000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">3</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ayam + Pepes Usus</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 18,000</strong>
+      <button onclick="order('Nasi + Pepes Ayam + Pepes Usus', 18000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">4</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ayam + Pepes Teri</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 18,000</strong>
+      <button onclick="order('Nasi + Pepes Ayam + Pepes Teri', 18000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">5</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Mas</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 17,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Mas', 17000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">6</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Mas + Pepes Tahu</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 20,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Mas + Pepes Tahu', 20000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">7</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Mas + Pepes Usus</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 20,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Mas + Pepes Usus', 20000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">8</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Mas + Pepes Teri</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 20,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Mas + Pepes Teri', 20000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">9</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Nila</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 17,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Nila', 17000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">10</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Nila + Pepes Tahu</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 20,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Nila + Pepes Tahu', 20000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">11</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Nila + Pepes Usus</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 20,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Nila + Pepes Usus', 20000)">Pesan Menu Ini</button>
+    </article>
+    
+    <article class="card">
+      <div class="number">12</div>
+      <div class="food">🍚</div>
+      <h3>Nasi + Pepes Ikan Nila + Pepes Teri</h3>
+      <p>Lalapan + Tahu/Tempe + Sambal</p>
+      <strong>Rp 20,000</strong>
+      <button onclick="order('Nasi + Pepes Ikan Nila + Pepes Teri', 20000)">Pesan Menu Ini</button>
+    </article>
+    </div>
+</section>
+
+<section id="tambahan" class="wrap">
+  <h2 class="title">Pilihan Pepes Tambahan</h2>
+  <div class="addons">
+    <div class="addon"><span>🍱</span><h3>Pepes Tahu</h3><p>Tambahan untuk melengkapi paket.</p></div>
+    <div class="addon"><span>🌿</span><h3>Pepes Usus</h3><p>Pilihan tambahan yang gurih dan nikmat.</p></div>
+    <div class="addon"><span>🐟</span><h3>Pepes Teri</h3><p>Pelengkap dengan cita rasa khas.</p></div>
+  </div>
+</section>
+
+<section id="pesan" class="wrap">
+  <div class="info">
+    <h2 style="color:var(--green);margin-top:0;">📲 Cara Pesan</h2>
+    <p>Pilih menu yang diinginkan, lalu tekan tombol <b>Pesan Menu Ini</b>. Website akan menyiapkan pesan WhatsApp secara otomatis.</p>
+    <p class="small">Catatan: nomor WhatsApp belum dimasukkan ke file karena nomor belum tersedia di percakapan ini. Ganti nomor pada bagian <b>WA_NUMBER</b> di kode website.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Aneka Pepes Bunga Harapan</h2>
+  <p>Nikmatnya Pepes, Sehatnya untuk Keluarga ❤️</p>
+  <p class="small">Website katalog & pemesanan online</p>
+</footer>
+
+<script>
+const WA_NUMBER = "6287816006999"; // GANTI dengan nomor WhatsApp bisnis
+
+function order(menu, price) {
+  const message = `Assalamu'alaikum, saya mau pesan:%0A%0A${menu}%0AHarga: Rp ${price.toLocaleString('id-ID')}%0A%0ANama:%0AAlamat:%0AJumlah:`;
+  if (WA_NUMBER.includes("X")) {
+    alert("Nomor WhatsApp belum diatur. Buka file index.html, cari WA_NUMBER, lalu ganti dengan nomor WhatsApp bisnis.");
+    return;
+  }
+  window.open(`https://wa.me/${WA_NUMBER}?text=${message}`, "_blank");
+}
+</script>
+</body>
+</html>
